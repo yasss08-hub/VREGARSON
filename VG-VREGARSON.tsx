@@ -65,9 +65,6 @@ export default function Home() {
           VRE GARSON
         </Link>
         <div className="flex items-center gap-8">
-          <Link href="/admin" className="text-[11px] text-[#777] hover:text-white transition tracking-widest uppercase">
-            ADMIN
-          </Link>
           <Link href="/cart" className="text-[11px] font-bold tracking-[0.2em] uppercase border border-[#333] px-4 py-2 hover:border-white transition">
             BAG [{totalItems}]
           </Link>
