@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
@@ -170,7 +170,7 @@ export default function ProductDetailPage() {
                 onClick={handleAddToCart}
                 className="w-full bg-white text-black py-4 text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition cursor-pointer shadow-lg"
               >
-                {addedNotification ? 'ADDED TO BAG âœ“' : 'ADD TO BAG'}
+                {addedNotification ? 'ADDED TO BAG ✓' : 'ADD TO BAG'}
               </button>
 
               <a
@@ -188,7 +188,7 @@ export default function ProductDetailPage() {
 
       {/* Footer */}
       <footer className="border-t border-[#262626] bg-[#0d0d0d] py-8 px-6 text-center text-[10px] tracking-[0.2em] text-[#666]">
-        <p>Â© 2026 VRE GARSON. ALL RIGHTS RESERVED.</p>
+        <p>© 2026 VRE GARSON. ALL RIGHTS RESERVED.</p>
       </footer>
     </div>
   );

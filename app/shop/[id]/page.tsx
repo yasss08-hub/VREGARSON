@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
@@ -125,9 +125,22 @@ export default function ProductDetailPage() {
             ) : (
               <span className="text-xs text-[#555] uppercase tracking-widest">NO IMAGE</span>
             )}
+            {selectedVariant?.imageUrls && selectedVariant.imageUrls.length > 1 && (
+              <div className="absolute left-3 top-3 z-10 flex flex-col gap-2">
+                {selectedVariant.imageUrls.map((url, index) => (
+                  <button
+                    key={url}
+                    onClick={() => setSelectedImageIndex(index)}
+                    className={`w-14 aspect-[3/4] border overflow-hidden ${selectedImageIndex === index ? 'border-white' : 'border-[#333]'}`}
+                  >
+                    <img src={url} alt={`${productName} photo ${index + 1}`} className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 md:sticky md:top-24">
             <div>
               <p className="text-xs text-[#888] tracking-widest uppercase mb-2">{selectedVariant?.category || product.category || 'DROP'}</p>
               <h1 className="text-3xl font-black tracking-wide uppercase">{productName}</h1>
@@ -160,20 +173,6 @@ export default function ProductDetailPage() {
               </div>
             )}
 
-            {selectedVariant?.imageUrls && selectedVariant.imageUrls.length > 1 && (
-              <div className="flex flex-wrap gap-2">
-                {selectedVariant.imageUrls.map((url, index) => (
-                  <button
-                    key={url}
-                    onClick={() => setSelectedImageIndex(index)}
-                    className={`w-14 aspect-[3/4] border overflow-hidden ${selectedImageIndex === index ? 'border-white' : 'border-[#333]'}`}
-                  >
-                    <img src={url} alt={`${productName} photo ${index + 1}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs tracking-widest uppercase text-[#888] block">
@@ -203,7 +202,7 @@ export default function ProductDetailPage() {
 
             <div className="space-y-3 pt-4">
               <button onClick={handleAddToCart} className="w-full bg-white text-black py-4 text-xs font-bold tracking-widest uppercase hover:bg-neutral-200 transition cursor-pointer">
-                {addedNotification ? 'ADDED TO BAG âœ“' : 'ADD TO BAG'}
+                {addedNotification ? 'ADDED TO BAG ✓' : 'ADD TO BAG'}
               </button>
               <a
                 href={`https://wa.me/23058188517?text=${whatsappMessage}`}
@@ -232,7 +231,7 @@ export default function ProductDetailPage() {
                 <p className="text-[10px] tracking-widest uppercase text-[#777]">{product.category || 'CATEGORY'} SIZE CHART</p>
                 <h2 className="text-lg font-black tracking-widest uppercase mt-1">SIZE GUIDE</h2>
               </div>
-              <button onClick={() => setShowSizeChart(false)} className="text-xl text-[#888] hover:text-white">Ã—</button>
+              <button onClick={() => setShowSizeChart(false)} className="text-xl text-[#888] hover:text-white">×</button>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-center border-collapse">
@@ -245,11 +244,11 @@ export default function ProductDetailPage() {
                 </thead>
                 <tbody>
                   {[
-                    ['S', '36â€“38"', '27"'],
-                    ['M', '38â€“40"', '28"'],
-                    ['L', '40â€“42"', '29"'],
-                    ['XL', '42â€“44"', '30"'],
-                    ['XXL', '44â€“46"', '31"'],
+                    ['S', '36–38"', '27"'],
+                    ['M', '38–40"', '28"'],
+                    ['L', '40–42"', '29"'],
+                    ['XL', '42–44"', '30"'],
+                    ['XXL', '44–46"', '31"'],
                   ].map(([size, chest, length]) => (
                     <tr key={size}>
                       <td className="border border-[#333] p-3 font-bold">{size}</td>

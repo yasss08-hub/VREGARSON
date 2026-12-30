@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
@@ -16,7 +16,7 @@ export default function CartPage() {
     <div className="bg-[#0d0d0d] text-[#f5f5f5] min-h-screen flex flex-col justify-between">
       <header className="border-b border-[#262626] p-6 flex justify-between items-center sticky top-0 bg-[#0d0d0d] z-40">
         <Link href="/" className="text-xl font-black tracking-widest">VRE GARSON</Link>
-        <Link href="/" className="text-xs text-[#888] hover:text-white transition">â† CONTINUE SHOPPING</Link>
+        <Link href="/" className="text-xs text-[#888] hover:text-white transition">← CONTINUE SHOPPING</Link>
       </header>
 
       <main className="max-w-4xl mx-auto px-6 py-12 flex-grow w-full space-y-8">
@@ -34,13 +34,15 @@ export default function CartPage() {
             <div className="lg:col-span-2 space-y-4">
               {cart.map((item) => (
                 <div key={`${item.id}-${item.size}-${item.color || 'default'}`} className="bg-[#141414] border border-[#262626] p-4 flex gap-4 items-center">
-                  <div className="w-20 aspect-[3/4] bg-[#0d0d0d] border border-[#262626] overflow-hidden flex-shrink-0">
+                  <div className="w-24 md:w-28 aspect-[3/4] bg-[#0d0d0d] border border-[#262626] overflow-hidden flex-shrink-0">
                     <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-grow space-y-1">
                     <h3 className="text-sm font-bold uppercase">{item.name}</h3>
-                    <p className="text-xs text-[#888]">Size: <span className="text-white font-bold">{item.size}</span></p>
-                    <p className="text-xs text-[#888]">Color: <span className="text-white font-bold">{item.color || 'Default'}</span></p>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <span className="text-[9px] tracking-widest uppercase border border-[#333] px-2 py-1 text-[#aaa]">SIZE {item.size}</span>
+                      <span className="text-[9px] tracking-widest uppercase border border-[#333] px-2 py-1 text-[#aaa]">{item.color || 'Default'}</span>
+                    </div>
                     <p className="text-xs font-bold text-[#ccc]">Rs {item.price.toLocaleString()}</p>
                     
                     <div className="flex items-center gap-3 pt-2">
@@ -69,7 +71,7 @@ export default function CartPage() {
               ))}
             </div>
 
-            <div className="bg-[#141414] border border-[#262626] p-6 space-y-6 h-fit">
+            <div className="bg-[#141414] border border-[#262626] p-6 space-y-6 h-fit lg:sticky lg:top-24">
               <h2 className="text-xs font-bold tracking-widest uppercase border-b border-[#262626] pb-3">ORDER SUMMARY</h2>
               <div className="flex justify-between text-xs">
                 <span className="text-[#888]">Subtotal</span>

@@ -48,6 +48,7 @@ export default function AdminPage() {
 
   const [variants, setVariants] = useState<ColorVariant[]>([]);
   const [newColorName, setNewColorName] = useState('');
+  const [activeTab, setActiveTab] = useState<'add' | 'inventory' | 'settings'>('add');
 
   useEffect(() => {
     const unlocked = sessionStorage.getItem(SESSION_KEY) === 'true';
@@ -309,9 +310,27 @@ export default function AdminPage() {
         </div>
       </div>
 
+      <div className="max-w-7xl mx-auto px-6 pt-8 flex gap-8 border-b border-[#262626]">
+        {([
+          ['add', 'ADD DROP'],
+          ['inventory', 'INVENTORY'],
+          ['settings', 'SETTINGS'],
+        ] as const).map(([tab, label]) => (
+          <button
+            key={tab}
+            onClick={() => setActiveTab(tab)}
+            className={`pb-3 text-[10px] tracking-[0.2em] uppercase border-b-2 transition ${
+              activeTab === tab ? 'border-white text-white' : 'border-transparent text-[#777] hover:text-white'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <main className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
         {/* Add Drop Section */}
-        <div className="bg-[#141414] border border-[#262626] p-6 space-y-6 h-fit">
+        <div className={`${activeTab === 'add' ? '' : 'hidden'} bg-[#141414] border border-[#262626] p-6 space-y-6 h-fit`}>
           <h2 className="text-xs font-bold tracking-widest uppercase border-b border-[#262626] pb-2">ADD DROP WITH COLORS</h2>
           <form onSubmit={handleAddProduct} className="space-y-4 text-xs">
             <div>
@@ -386,10 +405,34 @@ export default function AdminPage() {
               {submitting ? 'PUBLISHING...' : uploadingImage ? 'UPLOADING IMAGE...' : 'PUBLISH DROP'}
             </button>
           </form>
+          <div className="border-t border-[#262626] pt-5 space-y-3">
+            <p className="text-[10px] tracking-[0.2em] uppercase text-[#777]">LIVE PREVIEW</p>
+            <div className="border border-[#333] bg-[#0d0d0d] overflow-hidden">
+              <div className="aspect-[3/4] bg-[#141414] overflow-hidden">
+                {form.image_url ? (
+                  <img src={form.image_url} alt="Live preview" className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-[10px] text-[#555] uppercase tracking-widest">NO IMAGE</div>
+                )}
+              </div>
+              <div className="p-4 space-y-2">
+                <p className="text-[9px] text-[#777] tracking-widest uppercase">{form.category || 'DROP'}</p>
+                <h3 className="text-xs font-bold tracking-wider uppercase">{form.name || 'PIECE NAME'}</h3>
+                <p className="text-xs text-[#aaa]">Rs {form.price ? Number(form.price).toLocaleString() : '0'}</p>
+                {variants.length > 0 && (
+                  <div className="flex flex-wrap gap-1 pt-1">
+                    {variants.map((variant) => (
+                      <span key={variant.colorName} className="text-[8px] border border-[#333] px-2 py-1 text-[#aaa] uppercase">{variant.colorName}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Active Inventory List */}
-        <div className="lg:col-span-2 space-y-4">
+        <div className={`${activeTab === 'inventory' ? '' : 'hidden'} lg:col-span-3 space-y-4`}>
           <div className="flex justify-between items-center border-b border-[#262626] pb-2">
             <h2 className="text-xs font-bold tracking-widest uppercase">ACTIVE INVENTORY ({products.length})</h2>
             <button onClick={fetchProducts} className="text-[10px] text-[#888] hover:text-white uppercase tracking-wider">Refresh List</button>
@@ -434,6 +477,21 @@ export default function AdminPage() {
               </div>
             ))
           )}
+        </div>
+
+        <div className={`${activeTab === 'settings' ? '' : 'hidden'} lg:col-span-3 grid md:grid-cols-2 gap-6`}>
+          <div className="bg-[#141414] border border-[#262626] p-6 space-y-3">
+            <p className="text-[10px] tracking-[0.2em] uppercase text-[#777]">WHATSAPP CHECKOUT</p>
+            <p className="text-xl font-black tracking-widest">+230 5818 8517</p>
+            <p className="text-xs text-[#888] leading-relaxed">The working WhatsApp number used by cart and product checkout links.</p>
+          </div>
+          <div className="bg-[#141414] border border-[#262626] p-6 space-y-4">
+            <p className="text-[10px] tracking-[0.2em] uppercase text-[#777]">ADMIN SESSION</p>
+            <p className="text-sm font-bold uppercase">Session unlocked</p>
+            <button onClick={handleLogout} className="border border-red-900 text-red-400 px-4 py-2 text-[10px] tracking-widest uppercase hover:bg-red-950">
+              LOCK ADMIN
+            </button>
+          </div>
         </div>
       </main>
     </div>
