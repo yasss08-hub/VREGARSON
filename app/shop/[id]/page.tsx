@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { createClient } from '@supabase/supabase-js';
 import { useCart } from '@/context/CartContext';
 import { groupProducts } from '@/lib/productGrouping';
+import { motion } from 'framer-motion';
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || '',
@@ -117,11 +118,24 @@ export default function ProductDetailPage() {
         <Link href="/cart" className="text-xs font-bold tracking-widest">BAG ({totalItems})</Link>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 py-16 flex-grow w-full">
+      <motion.main
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.38, ease: 'easeOut' }}
+        className="max-w-6xl mx-auto px-6 py-16 flex-grow w-full"
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
           <div className="bg-[#141414] border border-[#262626] aspect-[3/4] flex items-center justify-center overflow-hidden relative">
             {displayImage ? (
-              <img src={displayImage} alt={`${productName} - ${selectedColor || 'Default'}`} className="w-full h-full object-cover" />
+              <motion.img
+                key={displayImage}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.28 }}
+                src={displayImage}
+                alt={`${productName} - ${selectedColor || 'Default'}`}
+                className="w-full h-full object-cover"
+              />
             ) : (
               <span className="text-xs text-[#555] uppercase tracking-widest">NO IMAGE</span>
             )}
@@ -215,7 +229,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
         </div>
-      </main>
+      </motion.main>
 
       {showSizeChart && (
         <div

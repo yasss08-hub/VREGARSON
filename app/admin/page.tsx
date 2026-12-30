@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { motion } from 'framer-motion';
 
 interface ColorVariant {
   colorName: string;
@@ -328,7 +329,12 @@ export default function AdminPage() {
         ))}
       </div>
 
-      <main className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <motion.main
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-12"
+      >
         {/* Add Drop Section */}
         <div className={`${activeTab === 'add' ? '' : 'hidden'} bg-[#141414] border border-[#262626] p-6 space-y-6 h-fit`}>
           <h2 className="text-xs font-bold tracking-widest uppercase border-b border-[#262626] pb-2">ADD DROP WITH COLORS</h2>
@@ -493,7 +499,7 @@ export default function AdminPage() {
             </button>
           </div>
         </div>
-      </main>
+      </motion.main>
     </div>
   );
 }

@@ -102,9 +102,14 @@ export default function Home() {
       </section>
 
       {/* Catalog Grid */}
-      <main className="max-w-7xl mx-auto px-8 py-16 flex-grow w-full">
+      <motion.main
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="max-w-7xl mx-auto px-8 py-16 flex-grow w-full"
+      >
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-8">
-          {groupProducts(products).map((group) => {
+          {groupProducts(products).map((group, index) => {
             const p = group.representative;
             const selectedColor = selectedColors[group.key] || group.variants[0]?.colorName;
             const selectedVariant = group.variants.find((variant) => variant.colorName === selectedColor);
@@ -115,7 +120,7 @@ export default function Home() {
                 key={p.id}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.35, delay: index * 0.035, ease: 'easeOut' }}
                 className="bg-[#121212] border border-[#222] flex flex-col justify-between group overflow-hidden transition hover:border-[#555]"
               >
                 <div>
@@ -172,7 +177,7 @@ export default function Home() {
             );
           })}
         </div>
-      </main>
+      </motion.main>
 
       {/* Footer */}
       <footer className="border-t border-[#262626] px-8 py-8 text-center text-[10px] text-[#666] tracking-[0.2em] uppercase">

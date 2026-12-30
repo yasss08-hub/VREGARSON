@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
+import { motion } from 'framer-motion';
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, totalPrice, totalItems } = useCart();
@@ -19,7 +20,12 @@ export default function CartPage() {
         <Link href="/" className="text-xs text-[#888] hover:text-white transition">← CONTINUE SHOPPING</Link>
       </header>
 
-      <main className="max-w-4xl mx-auto px-6 py-12 flex-grow w-full space-y-8">
+      <motion.main
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.38, ease: 'easeOut' }}
+        className="max-w-4xl mx-auto px-6 py-12 flex-grow w-full space-y-8"
+      >
         <h1 className="text-2xl font-black tracking-widest uppercase">YOUR BAG ({totalItems})</h1>
 
         {cart.length === 0 ? (
@@ -33,7 +39,13 @@ export default function CartPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-4">
               {cart.map((item) => (
-                <div key={`${item.id}-${item.size}-${item.color || 'default'}`} className="bg-[#141414] border border-[#262626] p-4 flex gap-4 items-center">
+                <motion.div
+                  key={`${item.id}-${item.size}-${item.color || 'default'}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="bg-[#141414] border border-[#262626] p-4 flex gap-4 items-center"
+                >
                   <div className="w-24 md:w-28 aspect-[3/4] bg-[#0d0d0d] border border-[#262626] overflow-hidden flex-shrink-0">
                     <img src={item.image_url} alt={item.name} className="w-full h-full object-cover" />
                   </div>
@@ -67,7 +79,7 @@ export default function CartPage() {
                   >
                     Remove
                   </button>
-                </div>
+                </motion.div>
               ))}
             </div>
 
@@ -93,7 +105,7 @@ export default function CartPage() {
             </div>
           </div>
         )}
-      </main>
+      </motion.main>
     </div>
   );
 }
